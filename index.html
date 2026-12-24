@@ -1,152 +1,354 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Preaching Nuggets — Church Media Made Simple</title><meta name="description" content="Record preaching and choir praise, jot words automatically, pick nuggets, identify songs, and make approved social posts.">
+<title>Preaching Nuggets — Live Church Media</title><meta name="description" content="Live on phone or laptop: hear preaching or choir through mic or line-in, jot words live, release nuggets while listening, identify choir songs, post only after approval.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#f6f4ef;color:#172033;line-height:1.5}
-.wrap{max-width:1120px;margin:auto;padding:20px}header{background:linear-gradient(135deg,#172554,#7c2d12);color:#fff;padding:34px 0 26px}
-h1{font-size:clamp(32px,6vw,54px);margin:6px 0}h2{margin:0 0 8px;font-size:24px}h3{margin:16px 0 6px}
-.pill{display:inline-block;background:#fff2;color:#fff;border:1px solid #fff5;padding:5px 12px;border-radius:999px;font-size:13px}
-.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.steps a{color:#fff;text-decoration:none;background:#ffffff22;padding:9px 13px;border-radius:999px;font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.card{background:#fff;border:1px solid #e5e0d5;border-radius:18px;padding:20px;box-shadow:0 8px 24px #0000000d}.wide{grid-column:1/-1}
-label{display:block;font-weight:650;margin:14px 0 6px}input,textarea,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;background:#fff}
-textarea{min-height:150px;resize:vertical}button{border:0;border-radius:12px;padding:13px 17px;font:inherit;font-weight:700;background:#b45309;color:#fff;cursor:pointer;min-height:48px}
+.wrap{max-width:1180px;margin:auto;padding:16px}header{background:linear-gradient(135deg,#172554,#7c2d12);color:#fff;padding:22px 0 16px}
+h1{font-size:clamp(28px,5vw,44px);margin:4px 0}h2{margin:0 0 8px;font-size:23px}h3{margin:16px 0 6px}
+.pill{display:inline-block;background:#fff2;border:1px solid #fff5;padding:5px 12px;border-radius:999px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}@media(max-width:820px){.grid{grid-template-columns:1fr}.wrap{padding:12px}}
+.card{background:#fff;border:1px solid #e5e0d5;border-radius:18px;padding:18px;box-shadow:0 8px 24px #0000000d}.wide{grid-column:1/-1}
+label{display:block;font-weight:650;margin:12px 0 6px}input,textarea,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;background:#fff;min-height:48px}
+textarea{min-height:130px;resize:vertical}button{border:0;border-radius:12px;padding:13px 17px;font:inherit;font-weight:750;background:#b45309;color:#fff;cursor:pointer;min-height:52px}
 button.secondary{background:#eef2ff;color:#1e3a8a}button.danger{background:#fee2e2;color:#991b1b}button:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.muted{color:#64748b}.status{background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:12px}
-.item{border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin:10px 0;background:#fcfcfd}.score{float:right;background:#fef3c7;color:#92400e;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800}
-canvas{width:100%;height:auto;border-radius:16px;margin-top:14px;background:#172554}audio,video{width:100%;margin-top:12px;border-radius:12px}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:600}.check input{width:22px;height:22px;margin-top:2px;accent-color:#b45309}
-a{color:#92400e;font-weight:650}.tag{display:inline-block;background:#ffedd5;padding:3px 9px;border-radius:999px;margin:2px;font-size:13px}
-footer{padding:24px;text-align:center;color:#64748b}ul{padding-left:20px}
+button.big{font-size:22px;padding:18px 26px;border-radius:16px;flex:1}button.live-on{background:#15803d}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.muted{color:#64748b}
+.status{background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:12px}
+.item{border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin:10px 0;background:#fcfcfd}
+.score{float:right;background:#fef3c7;color:#92400e;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800}
+canvas{width:100%;height:auto;border-radius:16px;margin-top:12px;background:#172554}audio,video{width:100%;margin-top:12px;border-radius:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:650}.check input{width:24px;height:24px;min-height:24px;margin-top:2px;accent-color:#b45309}
+a{color:#92400e;font-weight:650}.tag{display:inline-block;background:#ffedd5;padding:3px 9px;border-radius:999px;margin:2px;font-size:13px;font-weight:650}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode button{background:#eef2ff;color:#1e3a8a;font-size:19px;padding:16px}.mode button.on{background:#172554;color:#fff}
+#liveWords{font-size:clamp(20px,3.4vw,30px);line-height:1.45;min-height:150px;max-height:320px;overflow:auto;background:#0f172a;color:#f8fafc;border-radius:16px;padding:18px}
+#liveWords .interim{color:#fbbf24}#liveWords:empty:before{content:"Live words will appear here, big and clear.";color:#94a3b8}
+.meter{height:16px;background:#e2e8f0;border-radius:999px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444);transition:width .12s}
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:#94a3b8}.dot.on{background:#ef4444;animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.35}}
+#timer{font-size:26px;font-weight:850;font-variant-numeric:tabular-nums}
+.new{animation:pop .5s}@keyframes pop{from{transform:scale(.97);background:#fef3c7}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#172554;color:#fff;padding:13px 18px;border-radius:999px;display:none;z-index:9;max-width:92vw;text-align:center}
+.drop{border:2px dashed #cbd5e1;border-radius:14px;padding:14px}.drop.over{border-color:#b45309;background:#fffbeb}
+footer{padding:22px;text-align:center;color:#64748b}details{margin-top:12px}summary{font-weight:750;cursor:pointer;padding:8px 0}
 </style></head><body>
-<header><div class="wrap"><span class="pill">Church media, made simple</span><h1>Preaching Nuggets</h1>
-<p>Record the message. Jot the words. Pick the nuggets. Identify choir songs. Post only after approval.</p>
-<nav class="steps"><a href="#record">1 Record</a><a href="#words">2 Words</a><a href="#nuggets">3 Nuggets</a><a href="#choir">4 Choir song</a><a href="#post">5 Post</a><a href="#library">Library</a></nav></div></header>
-<main class="wrap"><div class="grid">
+<header><div class="wrap"><span class="pill">Phone or laptop · mic or line-in · live</span><h1>Preaching Nuggets</h1>
+<p style="margin:0">Hear the preaching live. Words jot themselves. Nuggets release while you listen. Choir mode names the song.</p></div></header>
+<main class="wrap">
 
-<section class="card" id="record"><h2>1. Record or upload</h2><p class="muted">Phone or laptop microphone, or upload an old audio/video message.</p>
-<label>Message title</label><input id="title" placeholder="Sunday service — The power of grace">
-<label>Preacher</label><input id="preacher" placeholder="Pastor name">
-<label>Church</label><input id="church" placeholder="Church name">
-<div class="row"><button id="recordBtn">● Start recording</button><button id="stopBtn" class="danger" disabled>Stop</button><span id="timer" class="tag">00:00</span></div>
-<p id="recStatus" class="muted">Microphone permission will be asked when you start.</p><div id="player"></div>
-<label>Upload audio or video</label><input id="upload" type="file" accept="audio/*,video/*">
-<div class="row"><button id="saveBtn" class="secondary">Save to library</button><button id="downloadBtn" class="secondary">Download recording</button></div></section>
+<section class="card wide" id="live"><h2>● Live screen</h2>
+<div class="mode" role="tablist"><button id="modePreach" class="on">🎙 Preaching</button><button id="modeChoir">🎵 Choir praise</button></div>
+<div class="grid" style="margin:0"><div>
+<label for="title">Message / song title</label><input id="title" placeholder="Sunday service — The power of grace">
+<label for="preacher">Preacher / choir</label><input id="preacher" placeholder="Pastor or choir name">
+<label for="church">Church</label><input id="church" placeholder="Church name">
+</div><div>
+<label for="device">Audio input — mic, line-in, mixer, USB</label>
+<div class="row" style="margin:0"><select id="device" style="flex:1"><option value="">Default microphone</option></select>
+<button id="refreshDevices" class="secondary" type="button">Find inputs</button></div>
+<p class="muted" style="margin:6px 0">Plug in line-in / mixer first, tap Find inputs, pick it. Recording uses your pick. Live writing uses the browser mic — if words don't match, set the same input as default in Chrome / phone settings.</p>
+<label for="lang">Listening language</label><select id="lang">
+<option value="en-NG">English (Nigeria)</option><option value="en-GB">English (UK)</option><option value="en-US">English (US)</option>
+<option value="yo-NG">Yorùbá</option><option value="ha-NG">Hausa</option><option value="ig-NG">Igbo</option><option value="fr-FR">French</option></select>
+</div></div>
+<div class="row"><span class="dot" id="liveDot"></span><span id="timer">00:00</span><span id="liveState" class="tag">Not listening</span></div>
+<div class="meter" aria-label="Sound level"><i id="level"></i></div>
+<div class="row"><button id="startBtn" class="big">▶ Start listening</button>
+<button id="pauseBtn" class="secondary big" disabled>Pause</button>
+<button id="stopBtn" class="danger big" disabled>Stop</button></div>
+<p id="recStatus" class="status">Tap Start listening and allow the microphone. Works best in Chrome with internet. Keep this screen open — we keep it awake while live.</p>
+<h3>Live words</h3><div id="liveWords" aria-live="polite"></div>
+<div class="row"><button id="fullBtn" class="secondary">Big screen</button><button id="sampleBtn" class="secondary">Try sample words</button>
+<button id="clearBtn" class="secondary">Clear words</button><span id="wordCount" class="muted"></span></div>
+<details><summary>Edit full transcript</summary>
+<label for="transcript">Transcript / notes</label><textarea id="transcript" placeholder="Preaching words appear here. You can edit them."></textarea>
+<label for="txtUpload">Upload transcript text</label><input id="txtUpload" type="file" accept=".txt,.md,text/plain"></details>
+<div id="player"></div>
+<div class="row"><button id="saveBtn" class="secondary">Save to library</button><button id="downloadBtn" class="secondary">Download recording</button></div>
+<details><summary>Upload old audio / video instead</summary>
+<div class="drop" id="drop"><label for="upload">Choose or drop audio/video</label><input id="upload" type="file" accept="audio/*,video/*">
+<p class="muted">Honest limit: uploaded audio is not auto-transcribed yet — that needs a transcription service later. Live listening and paste work now.</p></div></details>
+</section>
 
-<section class="card" id="words"><h2>2. Words jotted down</h2><p class="muted">Live writing works best in Chrome with internet and a clear microphone. You can also paste, type, or upload text.</p>
-<div class="status" id="speechStatus">Checking live writing support…</div>
-<label>Transcript / notes</label><textarea id="transcript" placeholder="Preaching words appear here. You can edit them."></textarea>
-<div class="row"><button id="sampleBtn" class="secondary">Try sample</button><button id="clearBtn" class="secondary">Clear words</button></div>
-<label>Upload transcript text</label><input id="txtUpload" type="file" accept=".txt,.md,text/plain">
-<p class="muted">Honest limit: uploaded audio is not auto-transcribed yet — that needs a transcription service later. Live Chrome writing and paste work now.</p></section>
-
-<section class="card" id="nuggets"><h2>3. Nuggets, summary and clips</h2><p class="muted">Strong lines, Bible references, a plain summary, and short clip ideas from the words.</p>
-<div class="row"><button id="pickBtn">Pick nuggets</button><button id="notesBtn" class="secondary">Download service notes</button></div>
-<div id="nuggetList"><p class="muted">Your nuggets will show here.</p></div>
-<h3>Summary</h3><div id="summary" class="item muted">Pick nuggets to see the summary.</div>
+<div class="grid">
+<section class="card" id="nuggets"><h2>Nuggets — released live</h2>
+<p class="muted">Strong lines appear here by themselves while preaching is going on. Tap Use for post on any one.</p>
+<div class="row"><button id="pickBtn">Pick nuggets from all words</button><button id="notesBtn" class="secondary">Download service notes</button></div>
+<div id="nuggetList"><p class="muted">Nuggets will release here live.</p></div>
+<h3>Summary</h3><div id="summary" class="item muted">Summary builds as words come in.</div>
 <h3>Clip ideas</h3><div id="clips"><p class="muted">Short moments worth cutting for Reels, Shorts and TikTok.</p></div></section>
 
-<section class="card" id="choir"><h2>4. Choir praise — name that song</h2><p class="muted">Type or use a lyric line the choir sang. We search music catalogues online for the likely song and singer.</p>
-<label>Lyric line heard</label><input id="lyric" placeholder="Example: Amazing grace how sweet the sound">
-<div class="row"><button id="findSongBtn">Search online</button><button id="useLineBtn" class="secondary">Use a line from transcript</button></div>
+<section class="card" id="choir"><h2>Choir — name that song</h2>
+<p class="muted">In Choir mode, sung lines collect here and search by themselves. Or type a lyric line.</p>
+<label for="lyric">Lyric line heard</label><input id="lyric" placeholder="Example: Amazing grace how sweet the sound">
+<div class="row"><button id="findSongBtn">Search song online</button><button id="useLineBtn" class="secondary">Use last line heard</button></div>
 <div id="songResults"></div>
-<p class="muted">We show song names, singers and links only — not full copyrighted lyrics.</p></section>
+<p class="muted">Song names, singers and links only — not full copyrighted lyrics.</p></section>
+</div>
 
-<section class="card wide" id="post"><h2>5. Make post and picture</h2>
+<section class="card wide" id="post"><h2>Make post and picture — approve first</h2>
 <div class="grid" style="margin:0"><div>
-<label>Chosen nugget</label><textarea id="chosen" style="min-height:90px"></textarea>
-<label>Platform</label><select id="platform"><option>Facebook</option><option>Instagram</option><option>X</option><option>WhatsApp</option><option>LinkedIn</option><option>TikTok</option></select>
-<label>Picture style</label><select id="theme"><option value="navy">Navy and gold</option><option value="wine">Wine</option><option value="forest">Forest</option><option value="cream">Cream</option></select>
-<label>Caption</label><textarea id="caption" style="min-height:110px"></textarea>
+<label for="chosen">Chosen nugget</label><textarea id="chosen" style="min-height:90px"></textarea>
+<label for="platform">Platform</label><select id="platform"><option>Facebook</option><option>Instagram</option><option>X</option><option>WhatsApp</option><option>LinkedIn</option><option>TikTok</option></select>
+<label for="theme">Picture style</label><select id="theme"><option value="navy">Navy and gold</option><option value="wine">Wine</option><option value="forest">Forest</option><option value="cream">Cream</option></select>
+<label for="caption">Caption</label><textarea id="caption" style="min-height:110px"></textarea><p id="charCount" class="muted"></p>
 <label class="check"><input type="checkbox" id="approved"><span>I have checked this post and approve it for sharing.</span></label>
-<div class="row"><button id="makeBtn">Make caption + picture</button><button id="shareBtn" disabled>Share post</button><button id="copyBtn" class="secondary">Copy caption</button><button id="dlCardBtn" class="secondary">Download picture</button></div>
+<div class="row"><button id="makeBtn" class="secondary">Remake caption + picture</button>
+<button id="shareBtn" disabled>Share post</button><button id="copyBtn" class="secondary" disabled>Copy caption</button>
+<button id="dlCardBtn" class="secondary" disabled>Download picture</button></div>
+<p class="muted">Share, copy and picture unlock only after you tick approve. Editing locks them again. Nothing posts by itself.</p>
 </div><div><canvas id="cardCanvas" width="1080" height="1080"></canvas></div></div></section>
 
-<section class="card wide" id="library"><h2>Message library</h2><p class="muted">Saved on this device. Play, download, load notes, or delete.</p><div id="libraryList"></div></section>
-</div></main><footer>Preaching Nuggets — approve before posting. Nothing posts by itself.</footer>
+<section class="card wide" id="library"><h2>Message library</h2>
+<p class="muted">Saved on this device only. Play, download, load notes, or delete.</p>
+<label for="libSearch">Search library</label><input id="libSearch" placeholder="Title, preacher or church">
+<div id="libraryList"></div></section>
+</main><footer>Preaching Nuggets — approve before posting. Nothing posts by itself.</footer><div id="toast"></div>
 <script>
-const $=id=>document.getElementById(id);let rec,chunks=[],stream,blob,blobUrl,startAt,timerInt,recognition,finalText='',durationSec=0;
+//PURE START
+const fmt=s=>String(Math.floor(Math.max(0,s)/60)).padStart(2,'0')+':'+String(Math.floor(Math.max(0,s)%60)).padStart(2,'0');
+const VERSE=/\b(Genesis|Exodus|Leviticus|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Isaiah|Jeremiah|Ezekiel|Daniel|Hosea|Joel|Amos|Jonah|Micah|Habakkuk|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Hebrews|James|Peter|Jude|Revelation)\s+\d+(?:\s*(?:verse|:)\s*\d+)?/gi;
+const STRONG=[[/\bgrace\b/i,18],[/\bfaith\b/i,16],[/\bprayer|pray\b/i,14],[/\bjesus|christ\b/i,16],[/\bholy spirit\b/i,16],[/\bgod\b/i,10],[/\bmercy|forgiv\w*\b/i,12],[/\bhope|love|peace|joy\b/i,10],[/\bhumble|lift\w*|season|waiting\b/i,12],[/\btrust|believe|remember|listen\b/i,10],[/\bnever|always|must|do not|don't\b/i,10],[/\bblessing|favour|favor|breakthrough|healing|deliver\w*\b/i,12]];
+function splitSentences(text){return String(text||'').replace(/\s+/g,' ').split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>x.length>18)}
+function versesIn(text){return [...new Set(String(text||'').match(VERSE)||[])]}
+function scoreSentence(s){let sc=0;const why=[];for(const[re,w]of STRONG)if(re.test(s)){sc+=w}
+ if(versesIn(s).length){sc+=25;why.push('Bible verse')}
+ if(s.length>=35&&s.length<=150){sc+=22;why.push('short and quotable')}else if(s.length>220)sc-=15;
+ if(/\b(not|never|always|must|remember)\b/i.test(s))why.push('strong line');
+ if(sc>=45&&!why.length)why.push('strong words');
+ return{score:Math.max(0,Math.min(100,sc)),why}}
+function rankNuggets(text,limit=8){const seen=new Set();return splitSentences(text).map((s,i)=>({s,i,...scoreSentence(s)}))
+ .filter(n=>{const k=n.s.toLowerCase().slice(0,60);if(seen.has(k))return false;seen.add(k);return true})
+ .sort((a,b)=>b.score-a.score).slice(0,limit)}
+const LIVE_THRESHOLD=45;
+function isLiveNugget(s){return scoreSentence(s).score>=LIVE_THRESHOLD}
+function captionFor(nugget,preacher,church,platform){let c=nugget.trim()+'\n\n'+(preacher?preacher.trim()+'\n':'')+(church?church.trim()+'\n':'');
+ if(platform==='WhatsApp')return c.trim();
+ if(platform==='X')return (nugget.trim()+(church?' — '+church.trim():'')+' #Faith').slice(0,280);
+ return c+'#PreachingNuggets #Faith #Church'}
+function songRank(results,query){const words=new Set(query.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2));
+ const seen=new Set();return(results||[]).map(r=>({title:r.trackName||r.name||r.title||'',artist:r.artistName||r.artist||'',album:r.albumName||r.album||'',
+  hits:(r.trackName||r.name||r.title||'').toLowerCase().split(/\W+/).filter(w=>words.has(w)).length}))
+ .filter(r=>{const k=(r.title+'|'+r.artist).toLowerCase();if(!r.title||seen.has(k))return false;seen.add(k);return true})
+ .sort((a,b)=>b.hits-a.hits).slice(0,6)}
+function extFor(type,name){if(name&&/\.[a-z0-9]{2,5}$/i.test(name))return name.match(/\.[a-z0-9]+$/i)[0];
+ return type.includes('mp4')?'.mp4':type.includes('mpeg')?'.mp3':type.includes('ogg')?'.ogg':type.includes('wav')?'.wav':'.webm'}
+//PURE END
+const $=id=>document.getElementById(id);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}
-function setBlob(b,name){blob=b;if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(b);
- $('player').innerHTML=(b.type.startsWith('video')?'<video controls src="'+blobUrl+'"></video>':'<audio controls src="'+blobUrl+'"></audio>')+'<p class="muted">'+esc(name||'Recording ready')+'</p>'}
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-$('speechStatus').textContent=SR?'Live writing is supported in this browser. Start recording and speak clearly.':'Live writing is not supported here. Use Chrome, or paste/type the words.';
-function startSpeech(){if(!SR)return;recognition=new SR();recognition.continuous=true;recognition.interimResults=true;recognition.lang='en-NG';
- recognition.onresult=e=>{let interim='';for(const r of e.results){if(r.isFinal)finalText+=r[0].transcript.trim()+'. ';else interim+=r[0].transcript}
-  $('transcript').value=(finalText+interim).trim();const lines=$('transcript').value.split(/[.!?]+/).map(x=>x.trim()).filter(x=>x.length>12);
-  if(lines.length)$('lyric').value=lines[lines.length-1]};
- recognition.onerror=e=>{$('speechStatus').textContent='Live writing stopped: '+e.error+'. Recording can continue; you can paste words.'};
- try{recognition.start()}catch(e){}}
-$('recordBtn').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(stream);
- rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{durationSec=(Date.now()-startAt)/1000;setBlob(new Blob(chunks,{type:rec.mimeType||'audio/webm'}),'Recording ready — play or download it.');stream.getTracks().forEach(t=>t.stop())};
- rec.start();startAt=Date.now();finalText=$('transcript').value?$('transcript').value.trim()+' ':'';
- timerInt=setInterval(()=>$('timer').textContent=fmt((Date.now()-startAt)/1000),500);
- $('recordBtn').disabled=true;$('stopBtn').disabled=false;$('recStatus').textContent='Recording now. Preaching or choir — words are being jotted live where supported.';startSpeech();
-}catch(e){$('recStatus').textContent='Microphone blocked. Allow microphone permission, or upload a recording.'}};
-$('stopBtn').onclick=()=>{if(rec&&rec.state!=='inactive')rec.stop();if(recognition)try{recognition.stop()}catch(e){}
- clearInterval(timerInt);$('recordBtn').disabled=false;$('stopBtn').disabled=true;$('recStatus').textContent='Stopped. Pick nuggets below.';pickNuggets()};
-$('upload').onchange=e=>{const f=e.target.files[0];if(f){setBlob(f,f.name);$('recStatus').textContent='Uploaded. Play it, save it, then paste words or use live writing next time.'}};
-$('downloadBtn').onclick=()=>{if(!blob)return alert('Record or upload first.');dl(blobUrl,($('title').value||'preaching-message')+'.webm')};
+let mode='preach',rec,chunks=[],stream,blob,blobUrl,blobName='',startAt=0,pausedMs=0,pauseAt=0,timerInt,recognition,finalText='',durationSec=0,
+ listening=false,paused=false,wakeLock,audioCtx,analyser,levelInt,released=new Set(),choirTimer,lastSongQuery='';
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
 function dl(href,name){const a=document.createElement('a');a.href=href;a.download=name;a.click()}
+function elapsed(){return listening?((paused?pauseAt:Date.now())-startAt-pausedMs)/1000:durationSec}
+function setMode(m){mode=m;$('modePreach').classList.toggle('on',m==='preach');$('modeChoir').classList.toggle('on',m==='choir');
+ $('liveState').textContent=listening?(m==='choir'?'Listening — choir':'Listening — preaching'):'Not listening';
+ if(m==='choir')toast('Choir mode: sung lines will search the song by themselves.')}
+$('modePreach').onclick=()=>setMode('preach');$('modeChoir').onclick=()=>setMode('choir');
+// Audio inputs (mic / line-in / mixer / USB)
+async function findDevices(){try{const tmp=await navigator.mediaDevices.getUserMedia({audio:true});tmp.getTracks().forEach(t=>t.stop());
+ const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');
+ const cur=$('device').value;
+ $('device').innerHTML='<option value="">Default microphone</option>'+devs.map((d,i)=>'<option value="'+esc(d.deviceId)+'">'+esc(d.label||('Audio input '+(i+1)))+'</option>').join('');
+ if(cur)$('device').value=cur;toast(devs.length+' audio input(s) found. Pick mic or line-in.');
+}catch(e){toast('Allow microphone once, then tap Find inputs to list line-in devices.')}}
+$('refreshDevices').onclick=findDevices;
+if(navigator.mediaDevices?.addEventListener)navigator.mediaDevices.addEventListener('devicechange',()=>{if(!listening)findDevices().catch(()=>{})});
+function setBlob(b,name){blob=b;blobName=name||'';if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(b);
+ $('player').innerHTML=(b.type.startsWith('video')?'<video controls src="'+blobUrl+'"></video>':'<audio controls src="'+blobUrl+'"></audio>')
+ +'<p class="muted">'+esc(name||'Recording ready')+' · '+(b.size/1048576).toFixed(1)+' MB</p>';
+ const media=$('player').querySelector('audio,video');
+ media.onloadedmetadata=()=>{if(isFinite(media.duration)&&media.duration>0)durationSec=media.duration}}
+// Live words + live nugget release
+function renderLive(interim=''){const done=finalText.trim();
+ $('liveWords').innerHTML=esc(done)+(interim?' <span class="interim">'+esc(interim)+'</span>':'');
+ $('liveWords').scrollTop=$('liveWords').scrollHeight;
+ $('transcript').value=(done+(interim?' '+interim:'')).trim();
+ $('wordCount').textContent=$('transcript').value?$('transcript').value.split(/\s+/).length+' words':'';
+ saveDraft()}
+function releaseLiveNuggets(){let added=0;
+ for(const s of splitSentences(finalText)){const k=s.toLowerCase().slice(0,70);
+  if(released.has(k)||!isLiveNugget(s))continue;released.add(k);added++;
+  const n={s,...scoreSentence(s)};(window._nuggets=window._nuggets||[]).unshift(n);
+  const empty=$('nuggetList').querySelector('.muted');if(empty)$('nuggetList').innerHTML='';
+  const div=document.createElement('div');div.className='item new';
+  div.innerHTML='<span class="score">'+n.score+'</span><span class="tag">'+fmt(elapsed())+' live</span><p>'+esc(s)+'</p>'
+   +(n.why.length?'<p class="muted">'+esc(n.why.join(' · '))+'</p>':'')
+   +'<button class="secondary">Use for post</button>';
+  div.querySelector('button').onclick=()=>chooseText(s);
+  $('nuggetList').prepend(div)}
+ if(added)updateSummary()}
+function updateSummary(){const list=rankNuggets(finalText||$('transcript').value,3);const verses=versesIn($('transcript').value);
+ if(list.length)$('summary').innerHTML='<strong>'+esc($('title').value||'Message summary')+'</strong><p>'+esc(list.map(n=>n.s).join(' '))+'</p>'
+ +(verses.length?'<p class="muted">Verses mentioned: '+esc(verses.join(', '))+'</p>':'')}
+function choirLine(){const lines=splitSentences(finalText);if(!lines.length)return;
+ $('lyric').value=lines.slice(-2).join(' ').slice(0,140);
+ clearTimeout(choirTimer);choirTimer=setTimeout(()=>{if(mode==='choir'&&$('lyric').value.trim()!==lastSongQuery)findSong()},4000)}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function startSpeech(){if(!SR){$('recStatus').textContent='Live writing is not supported in this browser. Use Chrome for live words — recording still works here.';return}
+ recognition=new SR();recognition.continuous=true;recognition.interimResults=true;recognition.lang=$('lang').value;
+ recognition.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];
+   if(r.isFinal){const t=r[0].transcript.trim();if(t)finalText+=(finalText?' ':'')+t+(/[.!?]$/.test(t)?'':'.')}
+   else interim+=r[0].transcript}
+  renderLive(interim);releaseLiveNuggets();if(mode==='choir')choirLine()};
+ recognition.onerror=e=>{if(e.error==='not-allowed')$('recStatus').textContent='Microphone blocked for live writing. Allow it in browser settings, then Start again.'};
+ recognition.onend=()=>{if(listening&&!paused){try{recognition.start()}catch(e){}}}; // Chrome stops often — restart while live
+ try{recognition.start()}catch(e){}}
+function startLevel(){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+ const src=audioCtx.createMediaStreamSource(stream);analyser=audioCtx.createAnalyser();analyser.fftSize=256;src.connect(analyser);
+ const data=new Uint8Array(analyser.frequencyBinCount);
+ levelInt=setInterval(()=>{if(!analyser)return;analyser.getByteFrequencyData(data);
+  const avg=data.reduce((a,b)=>a+b,0)/data.length;$('level').style.width=Math.min(100,avg*1.8)+'%'},120)}catch(e){}}
+async function keepAwake(){try{wakeLock=await navigator.wakeLock?.request('screen')}catch(e){}}
+$('startBtn').onclick=async()=>{if(listening)return;
+ try{const deviceId=$('device').value;
+  stream=await navigator.mediaDevices.getUserMedia({audio:deviceId?{deviceId:{exact:deviceId}}:true});
+ }catch(e){$('recStatus').textContent='Could not open that input. Check the cable / permission, pick Default microphone, or upload a recording.';return}
+ chunks=[];rec=new MediaRecorder(stream);
+ rec.ondataavailable=e=>chunks.push(e.data);
+ rec.onstop=()=>{durationSec=elapsed();setBlob(new Blob(chunks,{type:rec.mimeType||'audio/webm'}),'Recording ready — play, save or download it.');
+  stream.getTracks().forEach(t=>t.stop())};
+ rec.start(1000);listening=true;paused=false;pausedMs=0;startAt=Date.now();
+ if(!finalText)finalText=$('transcript').value.trim();
+ timerInt=setInterval(()=>$('timer').textContent=fmt(elapsed()),500);$('timer').textContent='00:00';
+ $('startBtn').disabled=true;$('startBtn').classList.add('live-on');$('pauseBtn').disabled=false;$('stopBtn').disabled=false;
+ $('liveDot').classList.add('on');setMode(mode);
+ $('recStatus').textContent=mode==='choir'?'Listening to choir. Sung lines collect below and search the song.':'Listening live. Words jot below and nuggets release by themselves.';
+ startSpeech();startLevel();keepAwake();renderLive()};
+$('pauseBtn').onclick=()=>{if(!listening)return;
+ if(!paused){paused=true;pauseAt=Date.now();if(rec.state==='recording')rec.pause();try{recognition?.stop()}catch(e){}
+  $('pauseBtn').textContent='Resume';$('liveState').textContent='Paused'}
+ else{paused=false;pausedMs+=Date.now()-pauseAt;if(rec.state==='paused')rec.resume();startSpeech();
+  $('pauseBtn').textContent='Pause';setMode(mode)}};
+$('stopBtn').onclick=()=>{if(!listening)return;listening=false;durationSec=elapsed();
+ if(rec&&rec.state!=='inactive')rec.stop();try{recognition?.stop()}catch(e){}
+ clearInterval(timerInt);clearInterval(levelInt);$('level').style.width='0';wakeLock?.release().catch(()=>{});
+ $('startBtn').disabled=false;$('startBtn').classList.remove('live-on');$('pauseBtn').disabled=true;$('pauseBtn').textContent='Pause';
+ $('stopBtn').disabled=true;$('liveDot').classList.remove('on');$('liveState').textContent='Stopped — '+fmt(durationSec);
+ $('recStatus').textContent='Stopped. Nuggets, summary and post are below. Save to library to keep it on this device.';
+ pickNuggets();if(mode==='choir')findSong()};
+$('fullBtn').onclick=()=>{const el=$('live');if(document.fullscreenElement)document.exitFullscreen();else el.requestFullscreen?.()};
+$('lang').onchange=()=>{if(listening&&!paused){try{recognition?.stop()}catch(e){}setTimeout(startSpeech,300)}};
+// Upload / sample / transcript
+function handleFile(f){if(!f)return;setBlob(f,f.name);
+ if(!$('title').value)$('title').value=f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+ $('recStatus').textContent='Uploaded. Play it, save it, then paste words — or Start listening next service for live words.'}
+$('upload').onchange=e=>handleFile(e.target.files[0]);
+const drop=$('drop');['dragover','dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();
+ drop.classList.toggle('over',ev==='dragover');if(ev==='drop')handleFile(e.dataTransfer.files[0])}));
+$('downloadBtn').onclick=()=>{if(!blob)return toast('Record or upload first.');
+ dl(blobUrl,($('title').value||'preaching-message').replace(/[^\w -]/g,'')+extFor(blob.type,blobName))};
 $('sampleBtn').onclick=()=>{$('title').value='Sunday service — Grace lifts you';$('preacher').value='Pastor Grace';$('church').value='Grace House';
- $('transcript').value='Grace is not an excuse to stay down. God lifts the humble in due season. James 4 verse 10 says humble yourselves before the Lord and He will lift you up. Your waiting season is not a wasted season. Prayer changes the person before it changes the situation. Do not compare your chapter one with another person chapter ten. Romans 8 verse 28 reminds us God works all things together for good. Faith is trusting God when you cannot trace God.';pickNuggets()};
-$('clearBtn').onclick=()=>{$('transcript').value='';finalText=''};
-$('txtUpload').onchange=async e=>{const f=e.target.files[0];if(f){$('transcript').value=await f.text();pickNuggets()}};
-const verseRe=/\b(Genesis|Exodus|Psalms?|Proverbs|Isaiah|Jeremiah|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Hebrews|James|Peter|Revelation)\s+\d+(?:\s*(?:verse|:)\s*\d+)?/gi;
-const strong=/grace|faith|prayer|god|jesus|holy spirit|mercy|hope|love|forgiv|humble|lift|season|trust|never|always|remember|listen/i;
-function sentences(){return $('transcript').value.replace(/\s+/g,' ').split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>x.length>18)}
-function scored(){return sentences().map((s,i)=>{let sc=0;if(strong.test(s))sc+=35;if(verseRe.test(s))sc+=25;verseRe.lastIndex=0;
- if(s.length>=35&&s.length<=150)sc+=25;if(/\b(not|never|always|must|remember)\b/i.test(s))sc+=15;return{s,i,sc:Math.min(100,sc)}}).sort((a,b)=>b.sc-a.sc)}
-function pickNuggets(){const list=scored().slice(0,8);const verses=[...new Set(($('transcript').value.match(verseRe)||[]))];
+ finalText='Grace is not an excuse to stay down. God lifts the humble in due season. James 4 verse 10 says humble yourselves before the Lord and He will lift you up. Your waiting season is not a wasted season. Prayer changes the person before it changes the situation. Do not compare your chapter one with another person chapter ten. Romans 8 verse 28 reminds us God works all things together for good. Faith is trusting God when you cannot trace God.';
+ released.clear();$('nuggetList').innerHTML='';window._nuggets=[];renderLive();releaseLiveNuggets();pickNuggets();
+ $('lyric').value='Amazing grace how sweet the sound';toast('Sample loaded — nuggets released. Try Choir search too.')};
+$('clearBtn').onclick=()=>{if(!confirm('Clear all words?'))return;finalText='';released.clear();window._nuggets=[];
+ $('nuggetList').innerHTML='<p class="muted">Nuggets will release here live.</p>';renderLive()};
+$('txtUpload').onchange=async e=>{const f=e.target.files[0];if(f){finalText=await f.text();renderLive();pickNuggets()}};
+$('transcript').addEventListener('input',e=>{finalText=e.target.value;saveDraft()});
+// Nuggets / summary / clips
+function pickNuggets(){const text=$('transcript').value;const list=rankNuggets(text,8);const verses=versesIn(text);
  if(!list.length){$('nuggetList').innerHTML='<p class="muted">Add words first, then pick nuggets.</p>';return}
- $('nuggetList').innerHTML=list.map((n,i)=>'<div class="item"><span class="score">'+n.sc+'</span><p>'+esc(n.s)+'</p><button class="secondary" onclick="chooseNugget('+i+')">Use for post</button></div>').join('')
+ window._nuggets=list;list.forEach(n=>released.add(n.s.toLowerCase().slice(0,70)));
+ $('nuggetList').innerHTML=list.map((n,i)=>'<div class="item"><span class="score">'+n.score+'</span><p>'+esc(n.s)+'</p>'
+  +(n.why.length?'<p class="muted">'+esc(n.why.join(' · '))+'</p>':'')
+  +'<button class="secondary" onclick="chooseNugget('+i+')">Use for post</button></div>').join('')
   +(verses.length?'<p>'+verses.map(v=>'<span class="tag">'+esc(v)+'</span>').join('')+'</p>':'');
- window._nuggets=list;chooseNugget(0);
- const top=list.slice(0,3).map(n=>n.s).join(' ');
- $('summary').innerHTML='<strong>'+esc($('title').value||'Message summary')+'</strong><p>'+esc(top)+'</p>'+(verses.length?'<p class="muted">Verses mentioned: '+esc(verses.join(', '))+'</p>':'');
- const total=durationSec||Math.max(60,sentences().length*18);
- $('clips').innerHTML=list.slice(0,5).map((n,i)=>{const at=Math.floor(total*(n.i/Math.max(1,sentences().length)));
-  return '<div class="item"><strong>Clip '+(i+1)+' — around '+fmt(at)+'</strong><p>'+esc(n.s)+'</p><p class="muted">Cut 30–60 seconds around this line. Add captions and church name.</p></div>'}).join('')}
-window.chooseNugget=i=>{if(window._nuggets&&window._nuggets[i]){$('chosen').value=window._nuggets[i].s;makePost()}};
+ chooseText(list[0].s);updateSummary();
+ const total=durationSec||Math.max(60,splitSentences(text).length*18);
+ $('clips').innerHTML=list.slice(0,5).map((n,i)=>{const at=Math.floor(total*(n.i/Math.max(1,splitSentences(text).length)));
+  return '<div class="item"><strong>Clip '+(i+1)+' — around '+fmt(at)+(durationSec?'':' (estimate)')+'</strong><p>'+esc(n.s)+'</p><p class="muted">Cut 30–60 seconds around this line. Add captions and church name.</p></div>'}).join('')}
+window.chooseNugget=i=>{if(window._nuggets?.[i])chooseText(window._nuggets[i].s)};
+function chooseText(s){$('chosen').value=s;makePost();document.getElementById('post').scrollIntoView({behavior:'smooth',block:'nearest'})}
 $('pickBtn').onclick=pickNuggets;
-$('notesBtn').onclick=()=>{const txt=($('title').value||'Preaching notes')+'\n'+($('preacher').value||'')+' — '+($('church').value||'')+'\n\nSUMMARY\n'+$('summary').innerText+'\n\nNUGGETS\n'+(window._nuggets||[]).map(n=>'- '+n.s).join('\n')+'\n\nCLIP IDEAS\n'+$('clips').innerText+'\n\nFULL WORDS\n'+$('transcript').value;
+$('notesBtn').onclick=()=>{const txt=($('title').value||'Preaching notes')+'\n'+($('preacher').value||'')+' — '+($('church').value||'')
+ +'\n\nSUMMARY\n'+$('summary').innerText+'\n\nNUGGETS\n'+(window._nuggets||[]).map(n=>'- '+n.s).join('\n')
+ +'\n\nCHOIR SONG\n'+$('songResults').innerText+'\n\nCLIP IDEAS\n'+$('clips').innerText+'\n\nFULL WORDS\n'+$('transcript').value;
  dl(URL.createObjectURL(new Blob([txt],{type:'text/plain'})),'service-notes.txt')};
-const themes={navy:['#172554','#f59e0b','#ffffff'],wine:['#4c0519','#fda4af','#ffffff'],forest:['#052e16','#86efac','#ffffff'],cream:['#fff7ed','#b45309','#431407']};
-function makePost(){const nug=$('chosen').value.trim();if(!nug)return;const church=$('church').value.trim(),preacher=$('preacher').value.trim();
- $('caption').value=nug+'\n\n'+(preacher?preacher+'\n':'')+(church?church+'\n':'')+'#PreachingNuggets #Faith #Church';
- const c=$('cardCanvas'),x=c.getContext('2d'),t=themes[$('theme').value];x.fillStyle=t[0];x.fillRect(0,0,1080,1080);
- x.fillStyle=t[1];x.fillRect(90,90,120,10);x.fillStyle=t[2];x.font='700 58px Arial';wrap(x,nug,90,240,900,74);
- x.font='400 36px Arial';x.fillText(preacher||'',90,920);x.fillText(church||'Preaching Nuggets',90,975)}
-function wrap(x,text,px,py,maxW,lh){const words=text.split(' ');let line='',y=py;for(const w of words){const test=line?line+' '+w:w;
- if(x.measureText(test).width>maxW&&line){x.fillText(line,px,y);line=w;y+=lh;if(y>820)break}else line=test}if(line&&y<=820)x.fillText(line,px,y)}
-$('makeBtn').onclick=makePost;$('theme').onchange=makePost;$('platform').onchange=makePost;
-$('approved').onchange=e=>$('shareBtn').disabled=!e.target.checked;
-$('copyBtn').onclick=async()=>{await navigator.clipboard.writeText($('caption').value);alert('Caption copied.')};
-$('dlCardBtn').onclick=()=>dl($('cardCanvas').toDataURL('image/png'),'preaching-nugget.png');
-$('shareBtn').onclick=async()=>{if(!$('approved').checked)return;
- if(navigator.share){try{await navigator.share({title:$('title').value||'Preaching Nuggets',text:$('caption').value})}catch(e){}}
- else{await navigator.clipboard.writeText($('caption').value);alert('Caption copied. Paste it into '+$('platform').value+'.')}};
-$('useLineBtn').onclick=()=>{const s=sentences();if(s.length)$('lyric').value=s[s.length-1];else alert('Add transcript words first.')};
-$('findSongBtn').onclick=async()=>{const q=$('lyric').value.trim();if(!q)return alert('Type a lyric line first.');
- $('songResults').innerHTML='<p class="muted">Searching online…</p>';let html='';
- try{const r=await fetch('https://musicbrainz.org/ws/2/recording/?query='+encodeURIComponent('"'+q+'"')+'&fmt=json&limit=5');
-  const d=await r.json();const recs=d.recordings||[];
-  if(recs.length)html+='<h3>Possible songs</h3>'+recs.map(m=>'<div class="item"><strong>'+esc(m.title)+'</strong><p class="muted">'+esc((m['artist-credit']||[]).map(a=>a.name).join(', '))+(m['first-release-date']?' • '+esc(m['first-release-date'].slice(0,4)):'')+'</p></div>').join('');
- }catch(e){}
+// Choir song ID: lyric catalogue first (names only), then MusicBrainz, then search links
+async function findSong(){const q=$('lyric').value.trim();if(!q)return toast('Type or hear a lyric line first.');
+ lastSongQuery=q;$('songResults').innerHTML='<p class="muted">Searching online for that song…</p>';let html='';
+ try{const r=await fetch('https://lrclib.net/api/search?q='+encodeURIComponent(q));
+  if(r.ok){const songs=songRank(await r.json(),q);
+   if(songs.length)html+='<h3>Likely song</h3>'+songs.map((s,i)=>'<div class="item">'+(i===0?'<span class="tag">best match</span>':'')
+    +'<p><strong>'+esc(s.title)+'</strong>'+(s.artist?' — '+esc(s.artist):'')+'</p>'
+    +(s.album?'<p class="muted">Album: '+esc(s.album)+'</p>':'')+'</div>').join('')}}catch(e){}
+ if(!html){try{const r=await fetch('https://musicbrainz.org/ws/2/recording/?query='+encodeURIComponent(q)+'&fmt=json&limit=5');
+   const d=await r.json();const recs=(d.recordings||[]).map(m=>({trackName:m.title,artistName:(m['artist-credit']||[]).map(a=>a.name).join(', ')}));
+   const songs=songRank(recs,q);
+   if(songs.length)html+='<h3>Possible songs</h3>'+songs.map(s=>'<div class="item"><strong>'+esc(s.title)+'</strong><p class="muted">'+esc(s.artist)+'</p></div>').join('')}catch(e){}}
  const enc=encodeURIComponent(q+' lyrics song');
- html+='<div class="row"><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+enc+'">Google</a><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+enc+'">YouTube</a><a target="_blank" rel="noopener" href="https://genius.com/search?q='+encodeURIComponent(q)+'">Genius</a><a target="_blank" rel="noopener" href="https://hymnary.org/search?qu='+encodeURIComponent(q)+'">Hymnary</a><a target="_blank" rel="noopener" href="https://songselect.ccli.com/search/results?SearchText='+encodeURIComponent(q)+'">CCLI SongSelect</a></div>';
- $('songResults').innerHTML=html||'<p class="muted">No catalogue match. Try the search links.</p>'};
+ html+='<div class="row"><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+enc+'">Google</a>'
+ +'<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+enc+'">YouTube</a>'
+ +'<a target="_blank" rel="noopener" href="https://genius.com/search?q='+encodeURIComponent(q)+'">Genius</a>'
+ +'<a target="_blank" rel="noopener" href="https://hymnary.org/search?qu='+encodeURIComponent(q)+'">Hymnary</a>'
+ +'<a target="_blank" rel="noopener" href="https://songselect.ccli.com/search/results?SearchText='+encodeURIComponent(q)+'">CCLI SongSelect</a></div>';
+ $('songResults').innerHTML=html}
+$('findSongBtn').onclick=findSong;
+$('lyric').addEventListener('keydown',e=>{if(e.key==='Enter')findSong()});
+$('useLineBtn').onclick=()=>{const s=splitSentences(finalText||$('transcript').value);
+ if(s.length){$('lyric').value=s[s.length-1];findSong()}else toast('No line heard yet. Start listening or type a lyric.')};
+// Post + picture, approve gate
+const themes={navy:['#172554','#f59e0b','#ffffff'],wine:['#4c0519','#fda4af','#ffffff'],forest:['#052e16','#86efac','#ffffff'],cream:['#fff7ed','#b45309','#431407']};
+function lockPost(){$('approved').checked=false;$('shareBtn').disabled=true;$('copyBtn').disabled=true;$('dlCardBtn').disabled=true}
+function makePost(){const nug=$('chosen').value.trim();lockPost();if(!nug)return;
+ $('caption').value=captionFor(nug,$('preacher').value,$('church').value,$('platform').value);countChars();
+ const c=$('cardCanvas'),x=c.getContext('2d'),t=themes[$('theme').value];
+ x.fillStyle=t[0];x.fillRect(0,0,1080,1080);x.fillStyle=t[1];x.fillRect(90,90,120,10);x.fillStyle=t[2];
+ let size=nug.length>180?42:nug.length>110?50:60;x.font='700 '+size+'px Arial';
+ wrap(x,nug,90,240,900,size*1.28);
+ x.font='400 36px Arial';if($('preacher').value)x.fillText($('preacher').value,90,920);
+ x.fillText($('church').value||'Preaching Nuggets',90,975)}
+function wrap(x,text,px,py,maxW,lh){const words=text.split(' ');let line='',y=py;
+ for(const w of words){const test=line?line+' '+w:w;
+  if(x.measureText(test).width>maxW&&line){x.fillText(line,px,y);line=w;y+=lh;if(y>840)break}else line=test}
+ if(line&&y<=840)x.fillText(line,px,y)}
+function countChars(){const n=$('caption').value.length;
+ $('charCount').textContent=n+' characters'+($('platform').value==='X'?(n>280?' — over X limit 280, shorten it':' / 280 for X'):'')}
+$('makeBtn').onclick=makePost;$('theme').onchange=makePost;$('platform').onchange=makePost;
+['chosen','caption'].forEach(id=>$(id).addEventListener('input',()=>{lockPost();countChars()}));
+$('approved').onchange=e=>{const on=e.target.checked&&$('caption').value.trim();
+ $('shareBtn').disabled=!on;$('copyBtn').disabled=!on;$('dlCardBtn').disabled=!on;
+ if(e.target.checked&&!$('caption').value.trim())toast('Pick a nugget first, then approve.')};
+$('copyBtn').onclick=async()=>{if(!$('approved').checked)return;await navigator.clipboard.writeText($('caption').value);toast('Caption copied.')};
+$('dlCardBtn').onclick=()=>{if(!$('approved').checked)return;dl($('cardCanvas').toDataURL('image/png'),'preaching-nugget.png')};
+$('shareBtn').onclick=async()=>{if(!$('approved').checked)return;
+ const file=await new Promise(r=>$('cardCanvas').toBlob(r,'image/png'));
+ const shareFile=file?new File([file],'preaching-nugget.png',{type:'image/png'}):null;
+ if(navigator.canShare&&shareFile&&navigator.canShare({files:[shareFile]})){
+  try{await navigator.share({title:$('title').value||'Preaching Nuggets',text:$('caption').value,files:[shareFile]});return}catch(e){if(e.name==='AbortError')return}}
+ if(navigator.share){try{await navigator.share({title:$('title').value||'Preaching Nuggets',text:$('caption').value});return}catch(e){if(e.name==='AbortError')return}}
+ await navigator.clipboard.writeText($('caption').value);toast('Caption copied. Paste it into '+$('platform').value+'.')};
+// Draft autosave on this device
+function saveDraft(){try{localStorage.setItem('pn-draft',JSON.stringify({title:$('title').value,preacher:$('preacher').value,
+ church:$('church').value,transcript:$('transcript').value}))}catch(e){}}
+['title','preacher','church'].forEach(id=>$(id).addEventListener('input',saveDraft));
+try{const d=JSON.parse(localStorage.getItem('pn-draft')||'null');
+ if(d){$('title').value=d.title||'';$('preacher').value=d.preacher||'';$('church').value=d.church||'';
+  finalText=d.transcript||'';if(finalText){renderLive();pickNuggets()}}}catch(e){}
 // Library (IndexedDB, this device)
-let db;const openDB=()=>new Promise(res=>{const r=indexedDB.open('preaching-nuggets',1);
- r.onupgradeneeded=()=>r.result.createObjectStore('messages',{keyPath:'id'});r.onsuccess=()=>{db=r.result;res()}});
+let db;const openDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('preaching-nuggets',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('messages',{keyPath:'id'});
+ r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error)});
 const tx=m=>db.transaction('messages',m).objectStore('messages');
-async function loadLib(){await openDB();const req=tx('readonly').getAll();req.onsuccess=()=>{window._lib=req.result.sort((a,b)=>b.id-a.id);
- $('libraryList').innerHTML=window._lib.length?window._lib.map(m=>'<div class="item"><strong>'+esc(m.title)+'</strong><p class="muted">'+esc(m.preacher||'')+' '+esc(m.church||'')+' • '+new Date(m.id).toLocaleString()+'</p><div class="row"><button class="secondary" onclick="loadItem('+m.id+')">Load notes</button>'+(m.blob?'<button class="secondary" onclick="playItem('+m.id+')">Play</button><button class="secondary" onclick="dlItem('+m.id+')">Download</button>':'')+'<button class="danger" onclick="delItem('+m.id+')">Delete</button></div><div id="play'+m.id+'"></div></div>').join(''):'<p class="muted">No saved messages yet.</p>'}}
-$('saveBtn').onclick=async()=>{await openDB();tx('readwrite').put({id:Date.now(),title:$('title').value||'Untitled message',preacher:$('preacher').value,church:$('church').value,transcript:$('transcript').value,blob:blob||null}).onsuccess=()=>{loadLib();alert('Saved to library on this device.')}};
-window.loadItem=id=>{const m=window._lib.find(x=>x.id===id);$('title').value=m.title;$('preacher').value=m.preacher||'';$('church').value=m.church||'';$('transcript').value=m.transcript||'';if(m.blob)setBlob(m.blob,m.title);pickNuggets();scrollTo({top:0,behavior:'smooth'})};
+async function loadLib(){try{await openDB()}catch(e){$('libraryList').innerHTML='<p class="muted">Library not available in this browser.</p>';return}
+ const req=tx('readonly').getAll();req.onsuccess=()=>{window._lib=req.result.sort((a,b)=>b.id-a.id);renderLib()}}
+function renderLib(){const q=($('libSearch').value||'').toLowerCase();
+ const items=(window._lib||[]).filter(m=>!q||(m.title+' '+m.preacher+' '+m.church).toLowerCase().includes(q));
+ $('libraryList').innerHTML=items.length?items.map(m=>'<div class="item"><strong>'+esc(m.title)+'</strong><p class="muted">'
+  +esc(m.preacher||'')+' '+esc(m.church||'')+' · '+new Date(m.id).toLocaleString()+'</p><div class="row">'
+  +'<button class="secondary" onclick="loadItem('+m.id+')">Load notes</button>'
+  +(m.blob?'<button class="secondary" onclick="playItem('+m.id+')">Play</button><button class="secondary" onclick="dlItem('+m.id+')">Download</button>':'')
+  +'<button class="danger" onclick="delItem('+m.id+')">Delete</button></div><div id="play'+m.id+'"></div></div>').join('')
+ :'<p class="muted">No saved messages yet. Record live, then Save to library.</p>'}
+$('libSearch').addEventListener('input',renderLib);
+$('saveBtn').onclick=async()=>{await openDB();
+ tx('readwrite').put({id:Date.now(),title:$('title').value||'Untitled message',preacher:$('preacher').value,church:$('church').value,
+ transcript:$('transcript').value,blob:blob||null}).onsuccess=()=>{loadLib();toast('Saved to library on this device.')}};
+window.loadItem=id=>{const m=window._lib.find(x=>x.id===id);$('title').value=m.title;$('preacher').value=m.preacher||'';
+ $('church').value=m.church||'';finalText=m.transcript||'';renderLive();if(m.blob)setBlob(m.blob,m.title);pickNuggets();
+ scrollTo({top:0,behavior:'smooth'})};
 window.playItem=id=>{const m=window._lib.find(x=>x.id===id);const url=URL.createObjectURL(m.blob);
  $('play'+id).innerHTML=m.blob.type.startsWith('video')?'<video controls src="'+url+'"></video>':'<audio controls src="'+url+'"></audio>'};
-window.dlItem=id=>{const m=window._lib.find(x=>x.id===id);dl(URL.createObjectURL(m.blob),m.title+'.webm')};
+window.dlItem=id=>{const m=window._lib.find(x=>x.id===id);dl(URL.createObjectURL(m.blob),m.title+extFor(m.blob.type,''))};
 window.delItem=id=>{if(confirm('Delete this saved message?'))tx('readwrite').delete(id).onsuccess=loadLib};
-loadLib();
+loadLib();makePost();
+if(!SR)$('recStatus').textContent='Live writing needs Chrome (phone or laptop). Recording, upload, nuggets and choir search still work here.';
 </script></body></html>
