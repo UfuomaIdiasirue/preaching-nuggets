@@ -1,5 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Preaching Nuggets — Live Church Media</title><meta name="description" content="Live on phone or laptop: hear preaching or choir through mic or line-in, jot words live, release nuggets while listening, identify choir songs, post only after approval.">
+<meta name="theme-color" content="#172554"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg">
+<meta property="og:title" content="Preaching Nuggets — Live Church Media"><meta property="og:description" content="Hear preaching live. Words jot themselves. Nuggets release while you listen. Choir mode names the song."><meta property="og:type" content="website"><meta property="og:url" content="https://ufuomaidiasirue.github.io/preaching-nuggets/">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#f6f4ef;color:#172033;line-height:1.5}
 .wrap{max-width:1180px;margin:auto;padding:16px}header{background:linear-gradient(135deg,#172554,#7c2d12);color:#fff;padding:22px 0 16px}
@@ -100,7 +102,7 @@ footer{padding:22px;text-align:center;color:#64748b}details{margin-top:12px}summ
 <p class="muted">Saved on this device only. Play, download, load notes, or delete.</p>
 <label for="libSearch">Search library</label><input id="libSearch" placeholder="Title, preacher or church">
 <div id="libraryList"></div></section>
-</main><footer>Preaching Nuggets — approve before posting. Nothing posts by itself.</footer><div id="toast"></div>
+</main><footer>Preaching Nuggets — approve before posting. Nothing posts by itself. · <a href="privacy.html">Privacy</a> · Tip: Chrome menu → Add to Home screen to install like an app.</footer><div id="toast"></div>
 <script>
 //PURE START
 const fmt=s=>String(Math.floor(Math.max(0,s)/60)).padStart(2,'0')+':'+String(Math.floor(Math.max(0,s)%60)).padStart(2,'0');
@@ -351,4 +353,5 @@ window.dlItem=id=>{const m=window._lib.find(x=>x.id===id);dl(URL.createObjectURL
 window.delItem=id=>{if(confirm('Delete this saved message?'))tx('readwrite').delete(id).onsuccess=loadLib};
 loadLib();makePost();
 if(!SR)$('recStatus').textContent='Live writing needs Chrome (phone or laptop). Recording, upload, nuggets and choir search still work here.';
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>

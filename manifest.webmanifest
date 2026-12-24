@@ -1,0 +1,18 @@
+{
+ "background_color": "#172554",
+ "description": "Hear preaching or choir live, jot words, release nuggets while listening, name the choir song, post only after approval.",
+ "display": "standalone",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any maskable"
+  }
+ ],
+ "name": "Preaching Nuggets \u2014 Live Church Media",
+ "scope": "./",
+ "short_name": "Preaching Nuggets",
+ "start_url": "./index.html",
+ "theme_color": "#172554"
+}

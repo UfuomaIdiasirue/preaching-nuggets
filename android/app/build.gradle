@@ -1,0 +1,44 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.bestieconnect.preachingnuggets"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.bestieconnect.preachingnuggets"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        release {
+            // Upload key stays with the owner. Set these env vars before
+            // `gradle bundleRelease`; never commit a keystore or password.
+            def ks = System.getenv("PN_KEYSTORE")
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("PN_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("PN_KEY_ALIAS") ?: "upload"
+                keyPassword System.getenv("PN_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv("PN_KEYSTORE")) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
